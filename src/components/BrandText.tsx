@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export function BrandText() {
   return (
-    <div className="flex flex-col items-center text-center">
+    <div className="mb-8 flex flex-col items-center text-center">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

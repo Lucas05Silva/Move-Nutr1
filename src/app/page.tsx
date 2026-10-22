@@ -14,10 +14,10 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <main className="flex min-h-screen flex-col items-center justify-center px-4 py-8">
-        <div className="w-full max-w-[420px]">
+        <div className="w-full max-w-[370px]">
           <Logo />
 
-          <section className="card-glow relative rounded-[24px] border border-[var(--bg-card-border)] bg-white px-5 pt-14 pb-8 shadow-[var(--card-shadow-1),var(--card-shadow-2),var(--card-shadow-3)] min-[380px]:px-7">
+          <section className="card-glow relative rounded-[24px] border border-[var(--bg-card-border)] bg-white px-[22px] pt-[60px] pb-11 shadow-[var(--card-shadow-1),var(--card-shadow-2),var(--card-shadow-3)]">
             <BrandText />
             <Divider />
 
@@ -26,7 +26,7 @@ export default function Home() {
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="flex flex-col gap-3"
+              className="flex flex-col gap-4"
             >
               {links.map((link) => (
                 <LinkButton

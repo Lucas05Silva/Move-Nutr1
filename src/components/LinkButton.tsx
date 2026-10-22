@@ -55,7 +55,7 @@ export function LinkButton({
       }
       whileTap={{ scale: 0.98 }}
       transition={{ type: "spring", stiffness: 400, damping: 28 }}
-      className={`group relative flex items-center gap-3 overflow-hidden rounded-[14px] px-4 py-[15px] min-[380px]:gap-3.5 min-[380px]:px-[18px] no-underline transition-[background-color,border-color,box-shadow] duration-[250ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-400 ${surface}`}
+      className={`group relative flex items-center gap-3 overflow-hidden rounded-[14px] px-4 py-[16px] min-[380px]:gap-3.5 min-[380px]:px-[18px] no-underline transition-[background-color,border-color,box-shadow] duration-[250ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-400 ${surface}`}
     >
       {accentBar && (
         <span
