@@ -1,53 +1,53 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Sora } from "next/font/google";
+import { Bodoni_Moda, Manrope } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  variable: "--font-sora",
+  variable: "--font-bodoni",
   display: "swap",
-  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
-const dmSans = DM_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-dm",
+  variable: "--font-manrope",
   display: "swap",
-  weight: ["400", "500"],
 });
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "http://localhost:3000";
 
+const description =
+  "Saúde da Mulher em Londrina/PR: emagrecimento, hipertrofia, performance e zumba com acompanhamento multidisciplinar.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Move & Nutri — Saúde da Mulher",
-  description:
-    "Emagrecimento, hipertrofia e acompanhamento multidisciplinar para mulheres. Acelera 30D — programa de 30 dias de transformação.",
+  description,
   openGraph: {
     title: "Move & Nutri — Saúde da Mulher",
-    description:
-      "Corpo, saúde e performance. Acompanhamento multidisciplinar para a sua transformação.",
+    description,
     type: "website",
     locale: "pt_BR",
-    images: [{ url: "/logo.jpg", width: 150, height: 150, alt: "Move & Nutri" }],
   },
   icons: {
-    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%23B5896C"/><text x="16" y="21" text-anchor="middle" fill="white" font-size="12" font-family="system-ui" font-weight="600">MN</text></svg>',
+    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%230A0806"/><text x="16" y="22" text-anchor="middle" fill="%23C9A25B" font-size="15" font-family="Didot,Georgia,serif" font-style="italic">M&amp;N</text></svg>',
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F3EBE2",
+  themeColor: "#0A0806",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR">
-      <body className={`${sora.variable} ${dmSans.variable} font-sans`}>
+      <body className={`${bodoni.variable} ${manrope.variable} font-sans`}>
         {children}
       </body>
     </html>

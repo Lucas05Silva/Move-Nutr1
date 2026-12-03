@@ -1,126 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --bg-page: #f3ebe2;
-  --bg-card: #ffffff;
-  --bg-card-border: rgba(181, 137, 108, 0.08);
-  --card-shadow-1: 0 4px 16px rgba(181, 137, 108, 0.08);
-  --card-shadow-2: 0 12px 40px rgba(181, 137, 108, 0.12);
-  --card-shadow-3: 0 24px 60px rgba(42, 31, 23, 0.06);
+/* ───────── Black & Warm Gold ───────── */
+@theme inline {
+  --color-noir: #0a0806;
+  --color-noir-2: #14100b;
+  --color-ink: #17120c;
+  --color-ivory: #f3eee5;
+  --color-ivory-2: #ebe4d7;
+  --color-gold: #c9a25b;
+  --color-gold-light: #e3c88f;
+  --color-gold-deep: #75561f;
+  --color-amber: #c8873a;
+  --color-stone: #5c5245;
 
-  --btn-primary: #b5896c;
-  --btn-primary-hover: #9a7358;
-  --btn-primary-text: #ffffff;
-  --btn-primary-shadow: 0 6px 24px rgba(181, 137, 108, 0.35);
-
-  --btn-outline-bg: #ffffff;
-  --btn-outline-border: rgba(181, 137, 108, 0.22);
-  --btn-outline-hover-border: rgba(181, 137, 108, 0.5);
-  --btn-outline-hover-bg: rgba(181, 137, 108, 0.04);
-
-  --text-primary: #2a1f17;
-  --text-secondary: #6d5a4a;
-  --text-accent: #b5896c;
-  --text-muted: rgba(109, 90, 74, 0.45);
-
-  --accent-gold: #c9a97c;
-  --icon-circle-bg: rgba(181, 137, 108, 0.07);
-  --icon-circle-border: rgba(181, 137, 108, 0.1);
-  --chevron-color: rgba(109, 90, 74, 0.35);
-
-  --copper-primary: #b5896c;
-  --copper-dark: #9a7358;
-  --copper-light: #c9a97c;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", serif;
 }
 
-@theme inline {
-  --color-copper-50: #f3ebe2;
-  --color-copper-100: #e8d9cc;
-  --color-copper-200: #d4bfa8;
-  --color-copper-300: #c9a97c;
-  --color-copper-400: #b5896c;
-  --color-copper-500: #9a7358;
-  --color-copper-600: #7e5d45;
-  --color-copper-700: #634a36;
-  --color-copper-800: #2a1f17;
-  --color-copper-900: #1a120c;
-
-  --color-page: var(--bg-page);
-  --color-ink: var(--text-primary);
-  --color-taupe: var(--text-secondary);
-  --color-champagne: var(--accent-gold);
-
-  --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+html {
+  background: var(--color-noir);
+  color-scheme: dark;
 }
 
 body {
-  background-color: var(--bg-page);
-  background-image: radial-gradient(
-    ellipse at 50% -10%,
-    rgba(201, 169, 124, 0.08) 0%,
-    transparent 55%
-  );
-  color: var(--text-primary);
-  min-height: 100vh;
-}
-
-* {
+  min-height: 100dvh;
+  background-color: var(--color-noir);
+  background-image:
+    radial-gradient(60% 40% at 85% 8%, rgb(200 135 58 / 0.2), transparent 70%),
+    radial-gradient(55% 45% at 10% 55%, rgb(201 162 91 / 0.09), transparent 70%),
+    radial-gradient(80% 50% at 50% 110%, rgb(200 135 58 / 0.14), transparent 70%);
+  background-attachment: fixed;
+  color: var(--color-ivory);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.card-glow::before {
+/* Film grain over everything — the photo's editorial texture */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-noir);
+}
+
+/* Gold gradient text (brushed metal) */
+.text-gold-foil {
+  background: linear-gradient(
+    100deg,
+    #9c7535 0%,
+    #e3c88f 28%,
+    #c9a25b 48%,
+    #f1dfb3 62%,
+    #a8803d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Light sweep on the primary CTA */
+.shimmer::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 70%;
-  height: 1px;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
   background: linear-gradient(
     90deg,
-    transparent 0%,
-    rgba(201, 169, 124, 0.4) 30%,
-    rgba(181, 137, 108, 0.6) 50%,
-    rgba(201, 169, 124, 0.4) 70%,
-    transparent 100%
+    transparent,
+    rgb(227 200 143 / 0.28),
+    transparent
   );
-  border-radius: 0 0 50% 50%;
+  animation: shimmer 4.8s cubic-bezier(0.22, 1, 0.36, 1) 2.2s infinite;
   pointer-events: none;
 }
 
 @keyframes shimmer {
   0% {
-    transform: translateX(-100%);
+    transform: translateX(-120%) skewX(-18deg);
   }
-  45%,
+  35%,
   100% {
-    transform: translateX(100%);
+    transform: translateX(220%) skewX(-18deg);
   }
 }
 
-.shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 40%,
-    rgba(255, 255, 255, 0.12) 50%,
-    transparent 60%
-  );
-  animation: shimmer 4s ease-in-out infinite;
-  pointer-events: none;
-  border-radius: inherit;
+/* Pillar ticker */
+.marquee {
+  animation: marquee 26s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .shimmer::before,
+  .marquee {
+    animation: none;
   }
 }
