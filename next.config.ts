@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Hide the "N" dev-mode indicator (it only appears in `next dev`)
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
