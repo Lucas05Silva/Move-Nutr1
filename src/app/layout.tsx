@@ -33,9 +33,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
   },
-  icons: {
-    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%230A0806"/><text x="16" y="22" text-anchor="middle" fill="%23C9A25B" font-size="15" font-family="Didot,Georgia,serif" font-style="italic">M&amp;N</text></svg>',
-  },
 };
 
 export const viewport: Viewport = {
