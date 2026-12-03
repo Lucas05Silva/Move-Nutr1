@@ -5,7 +5,7 @@ export type IconName = "whatsapp" | "flame" | "layout-grid" | "instagram";
  * Put the file in /public (e.g. /public/socias.jpg) and point here.
  * While it's `null`, the hero shows the "M&N" monogram on an amber background.
  */
-export const PARTNERS_PHOTO: string | null = null;
+export const PARTNERS_PHOTO: string | null = "/socias.jpg";
 
 const WHATSAPP_NUMBER = "554384887011";
 

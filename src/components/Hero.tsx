@@ -60,12 +60,20 @@ export function Hero() {
             fill
             preload
             sizes="(max-width: 440px) 100vw, 440px"
-            className="object-cover object-[50%_22%]"
+            className="object-cover object-[50%_45%] brightness-[0.82] contrast-[1.06] saturate-[0.92]"
           />
         ) : (
           <Monogram />
         )}
       </motion.div>
+
+      {/* Amber tone over the photo, picking up the room's warm light */}
+      {PARTNERS_PHOTO && (
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_50%_30%,transparent_40%,rgb(10_8_6/0.6)_100%),linear-gradient(180deg,rgb(200_135_58/0.18),rgb(120_70_20/0.12))] mix-blend-multiply"
+        />
+      )}
 
       {/* Cinematic vignette + fade into the background */}
       <div
